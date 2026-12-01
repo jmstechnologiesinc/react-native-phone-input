@@ -6,10 +6,8 @@ import PhoneNumber from "./PhoneNumber";
 
 import { ReactNativePhoneInputProps } from "./typings";
 
-import { TextInput } from "@jmstechnologiesinc/react-native-paper";
+import { TextInput } from "react-native-paper";
 import { localized } from "@jmstechnologiesinc/react-native-components";
-
-import { moderateScale } from "@jmstechnologiesinc/react-native-size-matters";
 
 const PNF = require("google-libphonenumber").PhoneNumberFormat;
 const phoneUtil =
@@ -235,8 +233,8 @@ export default class PhoneInput<
                                 <Image
                                     source={Flags.get(iso2)}
                                     style={{
-                                        width: moderateScale(size),
-                                        height: moderateScale(size),
+                                        width: size,
+                                        height: size,
                                     }}
                                     accessibilityIgnoresInvertColors
                                 />
