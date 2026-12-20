@@ -79,6 +79,9 @@ export default class PhoneInput<
     };
 
     onPressFlag = () => {
+        // A number only shown (`disabled`) offers no other country: its flag is shown, not a control (the field
+        // became read-only in a form, the store's phone in the console).
+        if (this.state.disabled) return;
         if (this.props.onPressFlag) {
             this.props.onPressFlag();
         } else {
@@ -140,6 +143,9 @@ export default class PhoneInput<
                         value: `+${countryData.dialCode}`,
                     },
                     () => {
+                        // Another country empties the number on screen, so the host is told, as when the number is
+                        // typed: it would otherwise keep, and use, the number no longer shown (daxir-qa #167).
+                        this.onChangePhoneNumber("");
                         if (this.props.onSelectCountry)
                             this.props.onSelectCountry(iso2);
                     }
@@ -147,6 +153,28 @@ export default class PhoneInput<
             }
         }
     };
+
+    // A number the host sets once the input is shown (a suggestion taken, a form opened again), not one typed: shown
+    // as a whole international number typed is, in its own country; an empty one empties the number and keeps the
+    // country. The host is not told back: the number is its own.
+    setValue = (number) => {
+        const international = number
+            ? PhoneNumber.internationalNumber(number[0] === "+" ? number : `+${number}`)
+            : null;
+        if (!international) {
+            this.setState(({ dialCode }) => ({ value: dialCode, onValue: "" }));
+            return;
+        }
+        this.setState(({ iso2 }) => ({
+            iso2: international.iso2 || iso2,
+            dialCode: international.dialCode,
+            value: international.dialCode,
+            onValue: international.nationalNumber,
+        }));
+    };
+
+    // The host takes the focus to the number (a form's first field in error).
+    focus = () => this.inputPhone?.focus();
 
     isValidNumber() {
         let phone = this.state.value + this.state.onValue;
@@ -199,6 +227,10 @@ export default class PhoneInput<
                     accessibilityLabel={this.getAccessibilityLabel()}
                     editable={!disabled}
                     autoCorrect={false}
+                    // `textProps` (typings: «Properties for phone number text input»), as the input took them before
+                    // it became Paper's (3e9c4ad): a form's own marks on its field (`error`, its outline colours).
+                    // The number's own handling (its text, affix, flag and keypad) stays the input's.
+                    {...this.props.textProps}
                     onChangeText={(text) => {
                         // A whole international number already carries its code: it moves into the affix and
                         // the flag instead of being prefixed by them again (+1+1…).
