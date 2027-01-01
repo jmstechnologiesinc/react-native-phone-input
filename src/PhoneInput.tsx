@@ -148,6 +148,9 @@ export default class PhoneInput<
         }
     };
 
+    // The host takes the focus to the number (a form's first field in error), as the README and the typings say.
+    focus = () => this.inputPhone?.focus();
+
     isValidNumber() {
         let phone = this.state.value + this.state.onValue;
         if (phone.length < 4) return false;
@@ -198,6 +201,9 @@ export default class PhoneInput<
                     label={localized("phoneNumber")}
                     accessibilityLabel={this.getAccessibilityLabel()}
                     editable={!disabled}
+                    error={this.props.error}
+                    aria-invalid={this.props["aria-invalid"]}
+                    aria-describedby={this.props["aria-describedby"]}
                     autoCorrect={false}
                     onChangeText={(text) => {
                         // A whole international number already carries its code: it moves into the affix and

@@ -77,6 +77,18 @@ export interface ReactNativePhoneInputProps<TextComponentType extends React.Comp
      */
     disabled?: boolean;
     /**
+     * Whether to style the text input with error style (react-native-paper's TextInput `error`)
+     */
+    error?: boolean;
+    /**
+     * Web only: tells assistive technology that the text input is in error
+     */
+    'aria-invalid'?: boolean;
+    /**
+     * Web only: id of the text that describes the text input (its helper or error text)
+     */
+    'aria-describedby'?: string;
+    /**
      * Initial phone number
      */
     initialValue?: string;

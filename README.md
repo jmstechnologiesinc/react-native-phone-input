@@ -182,6 +182,9 @@ If you need to change how the flag is rendered, you can use the `renderFlag` pro
 | initialCountry            | string                    | 'us'              | initial selected country                                                       |
 | allowZeroAfterCountryCode | bool                      | true              | allow user input 0 after country code                                          |
 | disabled                  | bool                      | false             | if true, disable all interaction of this component                             |
+| error                     | bool                      | false             | if true, style the text input with react-native-paper's error style            |
+| aria-invalid              | bool                      | null              | web only: tells assistive technology that the text input is in error           |
+| aria-describedby          | string                    | null              | web only: id of the text that describes the text input                         |
 | initialValue              | string                    | null              | initial phone number                                                           |
 | style                     | object                    | null              | custom styles to be applied if supplied                                        |
 | flagStyle                 | object                    | null              | custom styles for flag image eg. {{width: 50, height: 30, borderWidth:0}}      |
