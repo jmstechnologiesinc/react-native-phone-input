@@ -160,6 +160,10 @@ export interface ReactNativePhoneInputProps<TextComponentType extends React.Comp
      * Function to be invoked when press on flag image
      */
     onPressFlag?: () => void;
+    /**
+     * Accessible name of the flag button: what pressing it does
+     */
+    flagAccessibilityLabel?: string;
     inputActionHandler?:  (phone: string, text: string) => void
     /**
      * Custom countries list
