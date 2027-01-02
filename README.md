@@ -202,6 +202,7 @@ If you need to change how the flag is rendered, you can use the `renderFlag` pro
 | onChangePhoneNumber       | function(number)          | null              | function to be invoked when phone number is changed                            |
 | onSelectCountry           | function(iso2)            | null              | function to be invoked when country picker is selected                         |
 | onPressFlag               | function()                | null              | function to be invoked when press on flag image                                |
+| flagAccessibilityLabel    | string                    | null              | accessible name of the flag button: what pressing it does                      |
 | renderFlag                | function({ imageSource }) | null              | custom render function for the flag component, passed an image src             |
 | countriesList             | array                     | null              | custom countries list                                                          |
 

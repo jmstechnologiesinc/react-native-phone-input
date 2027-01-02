@@ -235,6 +235,7 @@ export default class PhoneInput<
                     right={
                         <TextInput.Icon
                             onPress={this.onPressFlag}
+                            accessibilityLabel={this.props.flagAccessibilityLabel}
                             icon={({ size }) => (
                                 <Image
                                     source={Flags.get(iso2)}
